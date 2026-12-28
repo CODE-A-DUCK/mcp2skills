@@ -68,7 +68,7 @@ async function readReply(res, id, countBytes) {
     await reader.cancel().catch(() => {});
   }
 }
-export async function rpc(url, headers, method, params, id, countBytes) {
+export async function rpc(url, headers, method, params, id, version, countBytes) {
   headers.set("Content-Type", "application/json");
   headers.set("Accept", "application/json, text/event-stream");
   headers.set("Mcp-Method", method);
@@ -77,7 +77,7 @@ export async function rpc(url, headers, method, params, id, countBytes) {
   const _meta = {
     "io.modelcontextprotocol/protocolVersion": protocol,
     "io.modelcontextprotocol/clientCapabilities": {},
-    "io.modelcontextprotocol/clientInfo": { name: "mcp2skills", version: "0.2.0" }
+    "io.modelcontextprotocol/clientInfo": { name: "mcp2skills", version }
   };
   const res = await fetch(url, {
     method: "POST",

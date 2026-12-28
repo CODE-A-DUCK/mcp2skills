@@ -18,7 +18,7 @@ function format(result, limit) {
   return preview(lo);
 }
 
-async function run(routes, defaultLimit) {
+async function run(routes, defaultLimit, version) {
   const { values, positionals } = parseArgs({
     allowPositionals: true, options: { "max-output": { type: "string" } }
   });
@@ -45,7 +45,7 @@ async function run(routes, defaultLimit) {
     }
     headers.set("Mcp-Param-" + mirror.name, headerValue(String(value)));
   }
-  const result = await rpc(url, headers, "tools/call", { name, arguments: args }, 1);
+  const result = await rpc(url, headers, "tools/call", { name, arguments: args }, 1, version);
   process.stdout.write(format(result, limit) + "\n");
   if (result.isError) process.exitCode = 1;
 }

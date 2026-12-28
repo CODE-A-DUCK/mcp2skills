@@ -1,3 +1,4 @@
+import { version } from "../../package.json";
 import { endpoint, rpc, authHeaders } from "../runtime/mcp.mjs";
 
 export async function remoteTools(source: string) {
@@ -10,7 +11,7 @@ export async function remoteTools(source: string) {
   let cursor: string | undefined;
   do {
     if (seen.size >= 1000) throw new Error("Too many MCP pages.");
-    const page = await rpc(url, headers, "tools/list", cursor ? { cursor } : {}, seen.size + 1, count);
+    const page = await rpc(url, headers, "tools/list", cursor ? { cursor } : {}, seen.size + 1, version, count);
     if (!Array.isArray(page.tools)) throw new Error("Missing tools in MCP response.");
     for (const tool of page.tools) tools.push(tool);
     cursor = page.nextCursor ?? undefined;

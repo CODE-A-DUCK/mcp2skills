@@ -1,3 +1,4 @@
+import { version } from "../../package.json";
 import transport from "../runtime/mcp.mjs?raw";
 import runner from "../runtime/call.mjs?raw";
 import { brief, obj, example } from "./schema.js";
@@ -124,7 +125,7 @@ export function emit(name: string, tools: ToolSpec[], budget: number, limit: num
   const routes = tools.map(({ name, required, mirrors }) => [name, { required, mirrors }]);
   files["scripts/call.mjs"] = [
     transport.trimEnd(), runner.trimEnd(),
-    `run(new Map(${JSON.stringify(routes)}), ${maxOutput ?? 0}).catch(error => {`,
+    `run(new Map(${JSON.stringify(routes)}), ${maxOutput ?? 0}, ${JSON.stringify(version)}).catch(error => {`,
     "  console.error(error.message);", "  process.exitCode = 1;", "});", ""
   ].join("\n").replaceAll("\r\n", "\n");
   return output;

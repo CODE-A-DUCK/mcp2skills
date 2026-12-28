@@ -1,6 +1,8 @@
 node_modules/
 dist/
 out/
+/mcp-tools/
+/openai-docs/
 .tmp/
 .env
 .env.*

@@ -14,4 +14,4 @@ The stored [snapshot sources](../examples/snapshots/sources.json) identify the o
 2. Inspect `tar -tvf` for the CLI executable bit. Windows can archive the entry as 0644 even after chmod. Use a POSIX build or restore mode 0755 in the archive before testing. In a clean directory, install the tarball offline. Verify the binary, a local compilation, the generated script syntax and the package import.
 3. Verify the npm name and repository metadata. Publish the tested tarball and verify the public CLI before linking from MCP Slimmer.
 
-The checked archive contains 11 files (16,423 bytes), SHA-256 `a21081b3419a7ba020a678f9176146b3baf5c84e09b4c5ebd5977d827cf26460`. Publish it with `npm publish ./mcp2skills-0.0.1.tgz --access public`.
+The checked archive contains 11 files (16,457 bytes), SHA-256 `d4dd46f6506829fb0667dc0b000a345786a1631bce4fe32f27a2755424fe81b3`. Publish it with `npm publish ./mcp2skills-0.0.1.tgz --access public`.
