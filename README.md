@@ -1,8 +1,10 @@
 # mcp2skills
 
-Compile a local MCP tool catalog or a stateless Streamable HTTP endpoint into an executable agent skill. Load a short index first, open one group for arguments, then call the upstream service with Node.js. Compilation needs no model, account or proxy.
+A deterministic compiler that turns large, stateless MCP catalogs into portable Agent Skills with a zero-dependency Node runner.
 
-For direct MCP connections, [MCP Slimmer](https://github.com/CODE-A-DUCK/MCP-Slimmer) limits tool output before it reaches your agent.
+Built for agents with shell access that use Skills and the CLI. Filter tools once, review the generated files in Git, and reuse them across clients without configuring a permanent MCP connection in each one. The agent starts with `SKILL.md`, reads argument details from `references/` on demand, and runs `scripts/call.mjs` to call the upstream server. Compiling a local catalog needs no model, account, or proxy.
+
+For small catalogs, an extra file read can outweigh the byte savings. The runner supports stateless Streamable HTTP only. Servers requiring a handshake, stdio, or interactive OAuth are unsupported. If your agent lacks shell or filesystem access, [MCP Slimmer](https://github.com/CODE-A-DUCK/MCP-Slimmer) can limit tool output over HTTP.
 
 Save your MCP `tools/list` response as `tools.json`, then run:
 
