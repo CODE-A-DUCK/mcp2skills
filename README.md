@@ -2,6 +2,8 @@
 
 Compile a local MCP tool catalog or a stateless Streamable HTTP endpoint into an executable agent skill. Load a short index first, open one group for arguments, then call the upstream service with Node.js. Compilation needs no model, account or proxy.
 
+For direct MCP connections, [MCP Slimmer](https://github.com/CODE-A-DUCK/MCP-Slimmer) limits tool output before it reaches your agent.
+
 Save your MCP `tools/list` response as `tools.json`, then run:
 
 ```sh
@@ -109,4 +111,4 @@ MIT.
 
 ## Svelte frontend
 
-Run `npm run dev` for the web interface or `npm run build:web` for a web deployment. The npm package excludes the frontend. Interface adapted from [MCP Slimmer](https://github.com/CODE-A-DUCK/MCP-Slimmer), which limits tool output on direct MCP connections.
+Run `npm run dev` for the web interface or `npm run build:web` for a web deployment. The npm package excludes the frontend. Interface adapted from MCP Slimmer.
