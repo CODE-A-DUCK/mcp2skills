@@ -1,0 +1,56 @@
+{
+  "name": "mcp2skills",
+  "version": "0.0.1",
+  "description": "Compile MCP tool catalogs into compact executable agent skills, offline or directly from a stateless server.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "mcp2skills": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist/cli/index.js",
+    "dist/core/index.js",
+    "dist/core/*.d.ts"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "prepack": "npm run build",
+    "test:live": "node scripts/live.mjs",
+    "dev": "vite",
+    "build:web": "vite build",
+    "bench:browser": "node scripts/bench-browser.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "24.13.1",
+    "esbuild": "0.28.2",
+    "fflate": "^0.8.3",
+    "remixicon": "^4.9.1",
+    "svelte": "^5.63.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0.3",
+    "vite": "^8.4.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CODE-A-DUCK/mcp2skills.git"
+  },
+  "homepage": "https://github.com/CODE-A-DUCK/mcp2skills#readme",
+  "bugs": {
+    "url": "https://github.com/CODE-A-DUCK/mcp2skills/issues"
+  }
+}

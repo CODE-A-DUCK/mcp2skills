@@ -1,0 +1,94 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "repos_search",
+        "description": "Find repositories matching a query. Returns complete repository records, paginated by relevance.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search keywords",
+              "examples": ["typescript"]
+            },
+            "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+          },
+          "required": ["query"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "total_count": { "type": "integer" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "integer" },
+                  "name": { "type": "string" },
+                  "full_name": { "type": "string" },
+                  "description": { "type": "string" },
+                  "stargazers_count": { "type": "integer" },
+                  "forks_count": { "type": "integer" },
+                  "owner": { "type": "object" }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "repos_get",
+        "description": "Read a repository by owner and name.",
+        "inputSchema": {
+          "type": "object",
+          "required": ["repo"],
+          "properties": {
+            "repo": { "type": "string", "description": "An owner/name pair" }
+          }
+        }
+      },
+      {
+        "name": "issues_list",
+        "description": "List issues in a repository.",
+        "inputSchema": {
+          "type": "object",
+          "required": ["repo"],
+          "properties": {
+            "repo": { "type": "string" },
+            "state": { "type": "string", "enum": ["open", "closed", "all"] }
+          }
+        }
+      },
+      {
+        "name": "issues_create",
+        "description": "Open an issue with a title and optional body.",
+        "inputSchema": {
+          "type": "object",
+          "required": ["repo", "title"],
+          "properties": {
+            "repo": { "type": "string" },
+            "title": { "type": "string" },
+            "body": { "type": "string" }
+          }
+        }
+      },
+      {
+        "name": "issues_delete",
+        "description": "Permanently delete an issue.",
+        "annotations": { "destructiveHint": true },
+        "inputSchema": {
+          "type": "object",
+          "required": ["repo", "id"],
+          "properties": {
+            "repo": { "type": "string" },
+            "id": { "type": "integer" }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+.tmp/
+.env
+.env.*
+*.tgz
+*.zip
+*.log
+site/

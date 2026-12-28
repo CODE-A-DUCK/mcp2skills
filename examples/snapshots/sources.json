@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Cloudflare Docs",
+    "slug": "cloudflare",
+    "url": "https://docs.mcp.cloudflare.com/mcp",
+    "date": "2026-12-28"
+  },
+  {
+    "name": "OpenAI Docs",
+    "slug": "openai",
+    "url": "https://developers.openai.com/mcp",
+    "date": "2026-12-28"
+  },
+  {
+    "name": "DeepWiki",
+    "slug": "deepwiki",
+    "url": "https://mcp.deepwiki.com/mcp",
+    "date": "2026-12-28"
+  }
+]
