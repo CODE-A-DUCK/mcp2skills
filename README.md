@@ -108,7 +108,3 @@ npm pack
 The live check fetches public OpenAI Docs with a cleared token, compiles a single read-only tool in a temporary directory and calls it. The other tests need no public server.
 
 MIT.
-
-## Svelte frontend
-
-Run `npm run dev` for the web interface or `npm run build:web` for a web deployment. The npm package excludes the frontend. Interface adapted from MCP Slimmer.
