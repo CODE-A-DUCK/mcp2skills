@@ -10,21 +10,21 @@ Save your MCP `tools/list` response as `tools.json`, then run:
 npx mcp2skills@0.0.1 tools.json --out ./mcp-tools
 ```
 
-## Measured loading cost
+## Measured loading cost (0.0.2 source)
 
 UTF-8 bytes, one equally weighted lookup per tool. P50 and max include SKILL.md, any intermediate index and the target reference. Hops count links followed after SKILL.md assuming the correct path. These figures exclude the runner, network calls and model decisions.
 
 | Catalog | Tools | Input | SKILL.md | P50 | Max | Hops | Chrome ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Synthetic | 60 | 218815 | 1701 | 4034 | 4078 | 1 | 3.3 |
-| Synthetic | 200 | 729931 | 4057 | 11120 | 12178 | 1 | 8.0 |
-| Synthetic | 1000 | 3650061 | 3987 | 11860 | 12166 | 1 | 34.7 |
-| Synthetic (1 KiB index) | 1000 | 3650061 | 303 | 10657 | 10963 | 2 | — |
-| Cloudflare Docs | 2 | 2966 | 356 | 761 | 761 | 1 | — |
-| OpenAI Docs | 5 | 4327 | 431 | 1671 | 1671 | 1 | — |
-| DeepWiki | 3 | 3010 | 351 | 1654 | 1654 | 1 | — |
+| Synthetic | 60 | 218815 | 1796 | 7264 | 7308 | 1 | 2.2 |
+| Synthetic | 200 | 729931 | 4078 | 11704 | 11917 | 1 | 6.7 |
+| Synthetic | 1000 | 3650061 | 396 | 13833 | 14241 | 2 | 28.0 |
+| Synthetic (1 KiB index) | 1000 | 3650061 | 396 | 13833 | 14241 | 2 | — |
+| Cloudflare Docs | 2 | 2966 | 425 | 1315 | 1315 | 1 | — |
+| OpenAI Docs | 5 | 4327 | 529 | 2559 | 2559 | 1 | — |
+| DeepWiki | 3 | 3010 | 415 | 1756 | 1756 | 1 | — |
 
-For the two-hop row, the largest path loads 303 B of SKILL.md, 2,481 B of INDEX.1.md and 8,179 B of artifacts.2.md. The 12,288 B bound applies only to one-hop paths with no oversized tool. Intermediate indexes and single-tool exceptions can increase the total.
+The skill description lists representative actions from selected tools. References retain the full tool descriptions, including prerequisites, with whitespace normalized and Markdown escaped. On the 1,000-tool fixture, both budgets need two hops. The largest path loads 396 B of SKILL.md, 5,804 B of INDEX.1.md and 8,041 B of repositories.4.md. The 12,288 B bound applies only to one-hop paths under default budgets with no oversized tool.
 
 After building from source, run `npm run bench` for Node and saved snapshots, or `npm run bench:browser` for Chrome (set `CHROME_PATH` outside the default Windows installation). Each size has one untimed warmup and nine timed synchronous compiles. Times are medians and exclude rendering. Results vary by machine. For small catalogs an extra read can outweigh the byte savings.
 

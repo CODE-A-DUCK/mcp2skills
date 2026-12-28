@@ -43,7 +43,7 @@ function mirrors(schema: Obj): Mirror[] | null {
   return walk(schema, [], 0) ? out : null;
 }
 
-const actions = /^(get|list|create|update|delete|remove|add|read|write|search|find|fetch|set|query|describe|ask)$/;
+export const actions = /^(get|list|create|update|delete|remove|add|read|write|search|find|fetch|set|query|describe|ask)$/;
 
 function resource(parts: string[], prefix?: string) {
   if (parts.length > 2 && parts[0] === prefix) parts = parts.slice(1);
@@ -82,7 +82,7 @@ export function ingest(raw: string): Catalog {
     const headers = mirrors(schema);
     if (!headers) throw new Error("Invalid x-mcp-header annotation or excessive schema depth.");
     const annotations = obj(tool.annotations);
-    return { name, group: resource(tokens[i], prefix), summary: brief(tool.description ?? tool.title, 180),
+    return { name, group: resource(tokens[i], prefix), summary: brief(tool.description) || brief(tool.title),
       destructive: risky(name) || annotations.destructiveHint === true,
       readOnly: annotations.readOnlyHint === true,
       required: strings(schema.required), schema, mirrors: headers };

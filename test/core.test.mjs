@@ -25,10 +25,38 @@ for (const filename of ["cloudflare", "openai", "deepwiki", "synthetic"]) {
       assert.equal(g.withSkillBytes, stats.skillBytes + g.bytes);
       assert.ok(files["SKILL.md"].includes("(" + g.path + ")"));
     }
-    assert.doesNotMatch(Object.values(files).join(""), /outputSchema|response-only-value|organization-level policies/);
+    assert.doesNotMatch(Object.values(files).join(""), /outputSchema|response-only-value/);
     assert.doesNotMatch(files["SKILL.md"], /inputSchema|"properties"|client\.ts/);
   });
 }
+
+test("skill discovery describes selected tools and keeps long prerequisites in references", () => {
+  const description = "Search files, e.g. *.ts or *.md. " + "More details. ".repeat(20) + "IMPORTANT: call list_roots first.";
+  const raw = JSON.stringify([{ name: "searchFiles", description }, { name: "delete_account" }]);
+  const { files } = compile(raw, { noDestructive: true });
+  const line = files["SKILL.md"].split("\n")[2];
+  assert.match(line, /search files/i);
+  assert.doesNotMatch(line, /delete|IMPORTANT/i);
+  const ref = files["references/general.md"];
+  assert.ok(ref.includes(description.replaceAll("*", "\\*")));
+  assert.match(compile(tools(["repos_search", "issues_list"])).files["SKILL.md"].split("\n")[2], /repos.*issues/i);
+  const generic = compile(JSON.stringify([{ name: "lookup", description: "Find airport codes." }]));
+  assert.match(generic.files["SKILL.md"].split("\n")[2], /airport codes/);
+});
+
+test("long descriptions survive splitting and two-hop byte accounting", () => {
+  const description = "Search. " + "詳細 ".repeat(70) + "Call list_roots first.";
+  const raw = JSON.stringify(Array.from({ length: 30 }, (_, i) => ({ name: "files_search_" + i, description })));
+  const { files, stats } = compile(raw, { budget: 512, referenceBudget: 1024 });
+  assert.equal(stats.groups.reduce((sum, g) => sum + g.tools, 0), 30);
+  for (const g of stats.groups) {
+    assert.ok(g.via && files["SKILL.md"].includes("(" + g.via + ")"));
+    assert.ok(files[g.via].includes("(" + g.path.slice("references/".length) + ")"));
+    assert.ok(files[g.path].includes(description));
+    assert.ok(g.bytes <= 1024 && Buffer.byteLength(files[g.via]) <= 1024);
+    assert.equal(g.withSkillBytes, stats.skillBytes + Buffer.byteLength(files[g.via]) + Buffer.byteLength(files[g.path]));
+  }
+});
 
 test("UTF-8 budgets shrink the index, never tool coverage", () => {
   const names = Array.from({ length: 200 }, (_, i) => "group" + Math.floor(i / 2) + "_搜索_" + i);

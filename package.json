@@ -1,6 +1,6 @@
 {
   "name": "mcp2skills",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Compile MCP tool catalogs into compact executable agent skills, offline or directly from a stateless server.",
   "type": "module",
   "license": "MIT",

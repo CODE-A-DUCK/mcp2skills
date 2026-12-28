@@ -4,10 +4,10 @@ export const obj = (v: unknown): Obj => isObject(v) ? v : {};
 export const list = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
 export const strings = (v: unknown) => list(v).filter((x): x is string => typeof x === "string");
 
-export function brief(v: unknown, limit = 100): string {
+export function brief(v: unknown, limit = Infinity): string {
   if (typeof v !== "string") return "";
   const s = v.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, " ")
-    .replace(/\s+/gu, " ").trim().split(/(?<=[.!?。！？])\s/u, 1)[0];
+    .replace(/\s+/gu, " ").trim();
   return s.length > limit ? s.slice(0, limit - 1).replace(/[\uD800-\uDBFF]$/, "").trimEnd() + "…" : s;
 }
 
