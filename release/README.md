@@ -1,6 +1,6 @@
-# mcp2skills 0.0.1
+# mcp2skills 0.0.2
 
-Resource grouping, bounded reference pages, a two-level index fallback and tool-weighted loading benchmarks.
+Skill descriptions now identify representative actions from selected tools. Reference files keep full tool descriptions, including prerequisites after abbreviations and sentence breaks.
 
 ## Public call evidence
 
@@ -14,4 +14,4 @@ The stored [snapshot sources](../examples/snapshots/sources.json) identify the o
 2. Inspect `tar -tvf` for the CLI executable bit. Windows can archive the entry as 0644 even after chmod. Use a POSIX build or restore mode 0755 in the archive before testing. In a clean directory, install the tarball offline. Verify the binary, a local compilation, the generated script syntax and the package import.
 3. Verify the npm name and repository metadata. Publish the tested tarball and verify the public CLI before linking from MCP Slimmer.
 
-The checked archive contains 11 files (16,457 bytes), SHA-256 `d4dd46f6506829fb0667dc0b000a345786a1631bce4fe32f27a2755424fe81b3`. Publish it with `npm publish ./mcp2skills-0.0.1.tgz --access public`.
+The checked archive contains 11 files (16,497 bytes), SHA-256 `7828f142fe82e510c050037db638db3fa8d8f2ca8fb97441a39efd4fd955bce4`. Stage the verified file with `npm stage publish ./mcp2skills-0.0.2.tgz --access public` and approve it on npm.

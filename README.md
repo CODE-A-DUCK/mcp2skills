@@ -7,7 +7,7 @@ For direct MCP connections, [MCP Slimmer](https://github.com/CODE-A-DUCK/MCP-Sli
 Save your MCP `tools/list` response as `tools.json`, then run:
 
 ```sh
-npx mcp2skills@0.0.1 tools.json --out ./mcp-tools
+npx mcp2skills@0.0.2 tools.json --out ./mcp-tools
 ```
 
 ## Measured loading cost (0.0.2 source)
